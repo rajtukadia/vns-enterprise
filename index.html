@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNS Enterprise – Herbalife & Mayleen Nutrition Distributor | Ahmedabad</title>
+  <meta name="description" content="VNS Enterprise is a GST-registered Herbalife and Mayleen Nutrition distributor in Ahmedabad. Shop weight loss shakes, supplements, energy drinks with WhatsApp ordering." />
+  <meta name="keywords" content="Herbalife, Mayleen Nutrition, weight loss, protein shake, VNS Enterprise, Ahmedabad, nutrition distributor, Formula 1, Afresh" />
+  <meta property="og:title" content="VNS Enterprise – Nutrition Store" />
+  <meta property="og:description" content="GST Registered Herbalife & Mayleen Nutrition Distributor. Order on WhatsApp!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-contacts">
+      <a href="tel:+919726938737" class="top-contact-link" id="top-call-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 97269 38737
+      </a>
+      <a href="mailto:rajtukadia1@gmail.com" class="top-contact-link" id="top-email-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        rajtukadia1@gmail.com
+      </a>
+    </div>
+    <div class="top-bar-badges">
+      <span class="badge-gst">GST Registered</span>
+      <span class="badge-fssai">FSSAI Licensed</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" id="nav-logo-link" onclick="showPage('home')">
+      <img src="assets/logo.png" alt="VNS Enterprise Logo" class="logo-img" onerror="this.style.display='none';document.getElementById('logo-text-fallback').style.display='flex'" />
+      <div class="logo-text-fallback" id="logo-text-fallback">
+        <span class="logo-vns">VNS</span>
+        <span class="logo-enterprise">Enterprise</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" class="nav-link active" id="nav-home" onclick="showPage('home');return false;">Home</a></li>
+      <li><a href="#" class="nav-link" id="nav-shop" onclick="showPage('shop');return false;">Shop</a></li>
+      <li><a href="#" class="nav-link" id="nav-about" onclick="showPage('about');return false;">About Us</a></li>
+      <li><a href="#" class="nav-link" id="nav-contact" onclick="showPage('contact');return false;">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cart-btn" onclick="toggleCart()" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-overlay" id="mobile-overlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+  <a href="#" class="mobile-nav-link" onclick="showPage('home');toggleMenu();return false;">🏠 Home</a>
+  <a href="#" class="mobile-nav-link" onclick="showPage('shop');toggleMenu();return false;">🛍️ Shop</a>
+  <a href="#" class="mobile-nav-link" onclick="showPage('about');toggleMenu();return false;">👤 About Us</a>
+  <a href="#" class="mobile-nav-link" onclick="showPage('contact');toggleMenu();return false;">📞 Contact</a>
+  <div class="mobile-menu-divider"></div>
+  <a href="tel:+919726938737" class="mobile-nav-link">📱 Call Us</a>
+  <a href="mailto:rajtukadia1@gmail.com" class="mobile-nav-link">✉️ Email Us</a>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="toggleCart()" class="cart-close" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty" id="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <button class="btn-primary" onclick="showPage('shop');toggleCart()">Browse Products</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+      <div class="summary-row"><span>GST (Incl.)</span><span class="gst-included">Included in Price</span></div>
+      <div class="summary-row total"><span>Total</span><span id="cart-total">₹0</span></div>
+    </div>
+    <div class="cart-address-section">
+      <label for="delivery-address">Delivery Address <span class="required">*</span></label>
+      <textarea id="delivery-address" placeholder="Enter your full delivery address (House No, Street, Area, City, Pincode)" rows="3"></textarea>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-whatsapp" id="whatsapp-order-btn" onclick="placeWhatsAppOrder()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.953 7.953 0 01-4.062-1.112l-.292-.173-3.013.858.858-2.935-.19-.3A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+        Order on WhatsApp
+      </button>
+      <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+    </div>
+    <!-- UPI PAYMENT (flag: isUpiPaymentMode) -->
+    <div class="upi-section" id="upi-section" style="display:none">
+      <div class="upi-divider"><span>OR Pay via UPI</span></div>
+      <a href="#" class="btn-upi" id="upi-pay-btn">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 36'%3E%3Crect width='100' height='36' rx='4' fill='%23097939'/%3E%3Ctext x='50' y='24' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='Arial'%3EUPI%3C/text%3E%3C/svg%3E" alt="UPI" class="upi-icon" />
+        Pay ₹<span id="upi-amount">0</span> via UPI
+      </a>
+      <p class="upi-note">After payment, share screenshot on WhatsApp for confirmation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGES CONTAINER -->
+<main id="app">
+
+  <!-- ===== HOME PAGE ===== -->
+  <section id="page-home" class="page active">
+
+    <!-- HERO -->
+    <div class="hero" id="hero-section">
+      <div class="hero-bg"></div>
+      <div class="hero-particles" id="particles"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🌿 Trusted Nutrition Distributor</div>
+        <h1 class="hero-title">
+          Transform Your Life<br />
+          <span class="gradient-text">With Real Nutrition</span>
+        </h1>
+        <p class="hero-subtitle">Authorized distributor of Herbalife & Mayleen Nutrition. GST Registered firm in Ahmedabad with proven results.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">24kg</span>
+            <span class="stat-label">Weight Lost</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Authentic</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary hero-cta" id="hero-shop-btn" onclick="showPage('shop')">
+            🛍️ Shop Now
+          </button>
+          <a class="btn-whatsapp-outline" id="hero-whatsapp-btn" href="https://wa.me/919726938737?text=Hello%20VNS%20Enterprise%2C%20I%20want%20to%20know%20more%20about%20your%20nutrition%20products." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="wa-icon"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.953 7.953 0 01-4.062-1.112l-.292-.173-3.013.858.858-2.935-.19-.3A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-float">
+          <div class="trust-badges-hero">
+            <div class="trust-badge-item">
+              <span class="tb-icon">✅</span>
+              <span>GST Registered</span>
+            </div>
+            <div class="trust-badge-item">
+              <span class="tb-icon">🏭</span>
+              <span>FSSAI Licensed</span>
+            </div>
+            <div class="trust-badge-item">
+              <span class="tb-icon">🏆</span>
+              <span>Udyam Registered</span>
+            </div>
+            <div class="trust-badge-item">
+              <span class="tb-icon">📦</span>
+              <span>Home Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANDS SECTION -->
+    <div class="section brands-section" id="brands-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Our Brands</span>
+          <h2>Trusted Nutrition Brands</h2>
+          <p>We are authorized distributors of two world-class nutrition brands</p>
+        </div>
+        <div class="brands-grid">
+          <div class="brand-card" id="brand-herbalife">
+            <div class="brand-icon">🌿</div>
+            <h3>Herbalife Nutrition</h3>
+            <p>World's #1 nutrition company with scientifically proven Formula 1 shakes, Afresh energy drinks, protein powders and supplements trusted by millions globally.</p>
+            <button class="brand-btn" onclick="filterBrand('herbalife')">Shop Herbalife →</button>
+          </div>
+          <div class="brand-card" id="brand-mayleen">
+            <div class="brand-icon">💪</div>
+            <h3>Mayleen Nutrition</h3>
+            <p>Premium Indian nutrition brand with high-quality meal replacement shakes, supplements, energy drinks and specialized health products at great value.</p>
+            <button class="brand-btn" onclick="filterBrand('mayleen')">Shop Mayleen →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED PRODUCTS -->
+    <div class="section featured-section" id="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Best Sellers</span>
+          <h2>Popular Products</h2>
+          <p>Our most loved nutrition products handpicked for you</p>
+        </div>
+        <div class="products-grid" id="featured-grid"></div>
+        <div class="view-all-wrap">
+          <button class="btn-outline" id="view-all-btn" onclick="showPage('shop')">View All Products →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSFORMATION SECTION (Home teaser) -->
+    <div class="section transformation-teaser" id="transformation-teaser">
+      <div class="container">
+        <div class="transformation-inner">
+          <div class="transformation-content">
+            <span class="section-tag">Real Results</span>
+            <h2>Real Transformation, Real People</h2>
+            <p>Our distributor herself lost 24kg in just 3 months using these same products. See the journey that inspired hundreds of customers to trust VNS Enterprise.</p>
+            <div class="result-highlights">
+              <div class="result-highlight">
+                <span class="rh-number">24kg</span>
+                <span class="rh-label">Weight Lost</span>
+              </div>
+              <div class="result-highlight">
+                <span class="rh-number">3</span>
+                <span class="rh-label">Months Only</span>
+              </div>
+              <div class="result-highlight">
+                <span class="rh-number">100%</span>
+                <span class="rh-label">Natural</span>
+              </div>
+            </div>
+            <button class="btn-primary" id="see-story-btn" onclick="showPage('about')">See Full Story →</button>
+          </div>
+          <div class="transformation-image-wrap">
+            <img src="assets/transformation.jpg" alt="Weight loss transformation - VNS Enterprise" class="transformation-img" onerror="this.src='https://placehold.co/400x500/1a1a2e/ffffff?text=Transformation+Photo'" />
+            <div class="transformation-badge">
+              <span class="tb-before">Before: 80.8kg</span>
+              <span class="tb-arrow">→</span>
+              <span class="tb-after">After: 75.6kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO ORDER -->
+    <div class="section how-to-order" id="how-to-order-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple Process</span>
+          <h2>How to Order</h2>
+          <p>Order your nutrition products in just 3 simple steps</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card" id="step-1">
+            <div class="step-number">01</div>
+            <div class="step-icon">🛒</div>
+            <h3>Select Products</h3>
+            <p>Browse our shop and add products to your cart. Your total is calculated instantly with GST included.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card" id="step-2">
+            <div class="step-number">02</div>
+            <div class="step-icon">📍</div>
+            <h3>Enter Address</h3>
+            <p>Add your delivery address in the cart. We deliver to all areas in Ahmedabad and nearby regions.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card" id="step-3">
+            <div class="step-number">03</div>
+            <div class="step-icon">💬</div>
+            <h3>WhatsApp Order</h3>
+            <p>Click "Order on WhatsApp" — your complete order message is pre-filled. Just press Send!</p>
+          </div>
+        </div>
+        <div class="order-note">
+          <div class="order-note-icon">💳</div>
+          <div>
+            <strong>Payment:</strong> Pay via UPI (Google Pay / PhonePe / Paytm) and share screenshot on WhatsApp. GST invoice provided on request.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST SECTION -->
+    <div class="section trust-section" id="trust-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Why Choose Us</span>
+          <h2>Shop with Confidence</h2>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card" id="trust-gst">
+            <div class="trust-icon">🏢</div>
+            <h4>GST Registered</h4>
+            <p>GSTIN: 24AKEPL2913R1ZW</p>
+          </div>
+          <div class="trust-card" id="trust-fssai">
+            <div class="trust-icon">🏭</div>
+            <h4>FSSAI Licensed</h4>
+            <p>No: 22225107094923</p>
+          </div>
+          <div class="trust-card" id="trust-udyam">
+            <div class="trust-icon">🏆</div>
+            <h4>Udyam Registered</h4>
+            <p>Govt. Certified Business</p>
+          </div>
+          <div class="trust-card" id="trust-authentic">
+            <div class="trust-icon">✅</div>
+            <h4>100% Authentic</h4>
+            <p>Authorized Distributor</p>
+          </div>
+          <div class="trust-card" id="trust-whatsapp">
+            <div class="trust-icon">💬</div>
+            <h4>WhatsApp Support</h4>
+            <p>Instant Response</p>
+          </div>
+          <div class="trust-card" id="trust-delivery">
+            <div class="trust-icon">🚚</div>
+            <h4>Home Delivery</h4>
+            <p>Ahmedabad & Nearby</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== SHOP PAGE ===== -->
+  <section id="page-shop" class="page">
+    <div class="shop-header">
+      <div class="container">
+        <h1 class="shop-title">Our Products</h1>
+        <p class="shop-subtitle">Browse 50+ authentic nutrition products from Herbalife & Mayleen Nutrition</p>
+      </div>
+    </div>
+    <div class="shop-controls container" id="shop-controls">
+      <div class="search-bar-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-bar" placeholder="Search products..." oninput="filterProducts()" />
+      </div>
+      <div class="filter-chips" id="filter-chips">
+        <button class="chip active" id="chip-all" data-filter="all" onclick="setFilter('all')">All</button>
+        <button class="chip" id="chip-herbalife" data-brand="herbalife" onclick="setFilter('brand','herbalife')">Herbalife</button>
+        <button class="chip" id="chip-mayleen" data-brand="mayleen" onclick="setFilter('brand','mayleen')">Mayleen</button>
+        <button class="chip" id="chip-weight_loss" data-cat="weight_loss" onclick="setFilter('cat','weight_loss')">Weight Loss</button>
+        <button class="chip" id="chip-protein" data-cat="protein" onclick="setFilter('cat','protein')">Protein</button>
+        <button class="chip" id="chip-energy" data-cat="energy" onclick="setFilter('cat','energy')">Energy Drinks</button>
+        <button class="chip" id="chip-supplements" data-cat="supplements" onclick="setFilter('cat','supplements')">Supplements</button>
+        <button class="chip" id="chip-accessories" data-cat="accessories" onclick="setFilter('cat','accessories')">Accessories</button>
+      </div>
+    </div>
+    <div class="container shop-results-bar">
+      <span id="results-count" class="results-count"></span>
+    </div>
+    <div class="container">
+      <div class="products-grid" id="shop-grid"></div>
+      <div class="no-results" id="no-results" style="display:none">
+        <div class="no-results-icon">🔍</div>
+        <h3>No products found</h3>
+        <p>Try a different search term or filter</p>
+        <button class="btn-outline" onclick="setFilter('all')">Show All Products</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT DETAIL PAGE ===== -->
+  <section id="page-product" class="page">
+    <div class="container">
+      <button class="back-btn" id="back-btn" onclick="goBack()">
+        ← Back
+      </button>
+      <div class="product-detail-grid" id="product-detail-content"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT PAGE ===== -->
+  <section id="page-about" class="page">
+    <div class="about-hero">
+      <div class="container">
+        <span class="section-tag">About Us</span>
+        <h1>My Journey to Health</h1>
+        <p>A personal story of transformation that inspired a mission</p>
+      </div>
+    </div>
+    <div class="container">
+
+      <!-- TRANSFORMATION STORY -->
+      <div class="about-transformation" id="about-transformation">
+        <div class="story-content">
+          <h2>From Struggle to Strength</h2>
+          <div class="story-text">
+            <p>My name is Raj Tukadiya, and I am the founder of VNS Enterprise. My journey with nutrition started out of personal necessity — I was struggling with excess weight and several health issues that were affecting my daily life.</p>
+            <p>After discovering Herbalife Nutrition, I started my transformation journey. Within <strong>just 3 months</strong>, I achieved an incredible <strong>24kg weight loss</strong> going from 80.8kg to 75.6kg visibly in early results. The transformation wasn't just physical — several long-standing health problems were significantly reduced.</p>
+            <p>This life-changing experience made me so passionate that I became an authorized distributor of Herbalife and Mayleen Nutrition, starting <strong>VNS Enterprise</strong> to help others achieve similar transformations.</p>
+          </div>
+          <div class="story-stats">
+            <div class="story-stat">
+              <span class="ss-icon">⚖️</span>
+              <div>
+                <span class="ss-number">24kg</span>
+                <span class="ss-label">Total Weight Lost</span>
+              </div>
+            </div>
+            <div class="story-stat">
+              <span class="ss-icon">📅</span>
+              <div>
+                <span class="ss-number">3 Months</span>
+                <span class="ss-label">Transformation Period</span>
+              </div>
+            </div>
+            <div class="story-stat">
+              <span class="ss-icon">💪</span>
+              <div>
+                <span class="ss-number">Multiple</span>
+                <span class="ss-label">Health Issues Resolved</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story-images">
+          <div class="transformation-photo-wrap">
+            <img src="assets/transformation.jpg" alt="Before and After - Weight Loss Transformation" class="story-photo" onerror="this.src='https://placehold.co/400x500/1a1a2e/ffffff?text=Transformation+Photo'" />
+            <div class="photo-caption">
+              <div class="photo-before">Before: 80.8kg</div>
+              <div class="photo-after">After: 75.6kg</div>
+            </div>
+            <div class="disclaimer-note">* Individual results may vary from person to person</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT FIRM -->
+      <div class="about-firm" id="about-firm">
+        <h2>About VNS Enterprise</h2>
+        <div class="firm-details-grid">
+          <div class="firm-card" id="firm-gst">
+            <div class="firm-card-header">
+              <span class="firm-icon">🏢</span>
+              <h3>Business Details</h3>
+            </div>
+            <table class="firm-table">
+              <tr><td>Firm Name</td><td><strong>VNS Enterprise</strong></td></tr>
+              <tr><td>Type</td><td>GST Registered Firm</td></tr>
+              <tr><td>GSTIN</td><td>24AKEPL2913R1ZW</td></tr>
+              <tr><td>Location</td><td>Ahmedabad, Gujarat – 380051</td></tr>
+              <tr><td>Mobile</td><td><a href="tel:+919726938737">+91 97269 38737</a></td></tr>
+            </table>
+          </div>
+          <div class="firm-card" id="firm-certs">
+            <div class="firm-card-header">
+              <span class="firm-icon">📋</span>
+              <h3>Certifications & Licenses</h3>
+            </div>
+            <div class="cert-list">
+              <div class="cert-item">
+                <span class="cert-badge gst-badge">GST</span>
+                <div>
+                  <strong>GST Registration</strong>
+                  <span>GSTIN: 24AKEPL2913R1ZW</span>
+                </div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge fssai-badge">FSSAI</span>
+                <div>
+                  <strong>FSSAI License</strong>
+                  <span>No: 22225107094923</span>
+                </div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge udyam-badge">MSME</span>
+                <div>
+                  <strong>Udyam Registration</strong>
+                  <span>Government Certified MSME</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="firm-card" id="firm-address">
+            <div class="firm-card-header">
+              <span class="firm-icon">📍</span>
+              <h3>Our Address</h3>
+            </div>
+            <div class="address-block">
+              <p>A-401, Shaunak Apartment,</p>
+              <p>Beside Sivanta Flats,</p>
+              <p>Bakeri City, Vejalpur,</p>
+              <p>Ahmedabad – 380051, Gujarat</p>
+            </div>
+            <a href="https://wa.me/919726938737" target="_blank" rel="noopener" class="btn-whatsapp-sm">
+              💬 WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT PAGE ===== -->
+  <section id="page-contact" class="page">
+    <div class="contact-hero">
+      <div class="container">
+        <span class="section-tag">Contact Us</span>
+        <h1>Get In Touch</h1>
+        <p>We're here to help you with product queries, orders, and guidance</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-card primary-contact" id="contact-whatsapp">
+          <div class="contact-card-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p>Best way to reach us! Instant response for orders and queries.</p>
+          <a href="https://wa.me/919726938737?text=Hello%20VNS%20Enterprise%2C%20I%20have%20a%20query." target="_blank" rel="noopener" class="btn-whatsapp" id="contact-wa-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.953 7.953 0 01-4.062-1.112l-.292-.173-3.013.858.858-2.935-.19-.3A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+            Open WhatsApp Chat
+          </a>
+          <span class="contact-detail">+91 97269 38737</span>
+        </div>
+        <div class="contact-card" id="contact-phone">
+          <div class="contact-card-icon">📱</div>
+          <h3>Phone Call</h3>
+          <p>Call us directly for immediate assistance and product guidance.</p>
+          <a href="tel:+919726938737" class="btn-primary" id="contact-call-btn">
+            📞 Call Now
+          </a>
+          <span class="contact-detail">+91 97269 38737</span>
+        </div>
+        <div class="contact-card" id="contact-email">
+          <div class="contact-card-icon">✉️</div>
+          <h3>Email</h3>
+          <p>Send us an email for detailed queries, GST invoices, or information.</p>
+          <a href="mailto:rajtukadia1@gmail.com" class="btn-outline" id="contact-email-btn">
+            ✉️ Send Email
+          </a>
+          <span class="contact-detail">rajtukadia1@gmail.com</span>
+        </div>
+        <div class="contact-card" id="contact-address">
+          <div class="contact-card-icon">📍</div>
+          <h3>Address</h3>
+          <p>A-401, Shaunak Apartment, Beside Sivanta Flats, Bakeri City, Vejalpur, Ahmedabad – 380051, Gujarat</p>
+          <a href="https://maps.google.com/?q=Bakeri+City+Vejalpur+Ahmedabad" target="_blank" rel="noopener" class="btn-outline" id="contact-map-btn">
+            🗺️ Get Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- ORDER GUIDE -->
+      <div class="order-guide" id="order-guide-section">
+        <h2>📋 How to Place an Order</h2>
+        <div class="order-steps">
+          <div class="order-step" id="os-1">
+            <div class="os-num">1</div>
+            <div class="os-content">
+              <h4>Browse & Add to Cart</h4>
+              <p>Go to our <button class="inline-link" onclick="showPage('shop')">Shop page</button>, browse products and click "Add to Cart". Your total updates automatically.</p>
+            </div>
+          </div>
+          <div class="order-step" id="os-2">
+            <div class="os-num">2</div>
+            <div class="os-content">
+              <h4>Review Your Cart</h4>
+              <p>Click the cart icon (🛒) to review your selected products. You'll see the itemized total including GST.</p>
+            </div>
+          </div>
+          <div class="order-step" id="os-3">
+            <div class="os-num">3</div>
+            <div class="os-content">
+              <h4>Enter Delivery Address</h4>
+              <p>Type your complete delivery address in the cart sidebar (House No, Street, Area, City, Pincode).</p>
+            </div>
+          </div>
+          <div class="order-step" id="os-4">
+            <div class="os-num">4</div>
+            <div class="os-content">
+              <h4>Send WhatsApp Order</h4>
+              <p>Click "Order on WhatsApp" — your order details are pre-filled. Just press <strong>Send</strong> in WhatsApp!</p>
+            </div>
+          </div>
+          <div class="order-step" id="os-5">
+            <div class="os-num">5</div>
+            <div class="os-content">
+              <h4>Make Payment</h4>
+              <p>Pay via UPI (Google Pay / PhonePe / Paytm) to our UPI ID. Share payment screenshot on WhatsApp for confirmation. <strong>GST invoice provided on request.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="message-sample" id="order-message-sample">
+          <h4>📱 Sample WhatsApp Order Message</h4>
+          <pre class="message-preview">Hello VNS Enterprise,
+
+I want to order:
+━━━━━━━━━━━━━━━━━━━━
+📦 Formula 1 Shake (Mango 500g)
+   SKU: 1249 | Qty: 2 × ₹2,179 = ₹4,358
+
+📦 Afresh Energy (Lemon 50g)
+   SKU: 1295 | Qty: 1 × ₹812 = ₹812
+━━━━━━━━━━━━━━━━━━━━
+💰 Total: ₹5,170 (GST Incl.)
+
+📍 Delivery Address:
+A-401, Example Street, Ahmedabad – 380001
+
+Please confirm order and share payment details.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/919726938737?text=Hello%20VNS%20Enterprise%2C%20I%20want%20to%20order%20nutrition%20products." target="_blank" rel="noopener" class="fab-whatsapp" id="fab-whatsapp" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.413A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.953 7.953 0 01-4.062-1.112l-.292-.173-3.013.858.858-2.935-.19-.3A7.961 7.961 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+  <span class="fab-tooltip">Order on WhatsApp</span>
+</a>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="assets/logo.png" alt="VNS Enterprise" class="footer-logo-img" onerror="this.style.display='none'" />
+        <div class="footer-logo-text">
+          <span class="footer-vns">VNS Enterprise</span>
+          <span class="footer-tagline">GST Registered Firm</span>
+        </div>
+      </div>
+      <p class="footer-desc">Authorized distributor of Herbalife & Mayleen Nutrition. Helping people achieve their health and wellness goals with authentic products.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/919726938737" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">💬</a>
+        <a href="tel:+919726938737" class="social-link" aria-label="Call">📱</a>
+        <a href="mailto:rajtukadia1@gmail.com" class="social-link" aria-label="Email">✉️</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+        <li><a href="#" onclick="showPage('shop');return false;">Shop</a></li>
+        <li><a href="#" onclick="showPage('about');return false;">About Us</a></li>
+        <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('shop');setFilter('cat','weight_loss');return false;">Weight Loss</a></li>
+        <li><a href="#" onclick="showPage('shop');setFilter('cat','protein');return false;">Protein</a></li>
+        <li><a href="#" onclick="showPage('shop');setFilter('cat','energy');return false;">Energy Drinks</a></li>
+        <li><a href="#" onclick="showPage('shop');setFilter('cat','supplements');return false;">Supplements</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <div class="footer-contact-item">
+        <span>📱</span>
+        <a href="tel:+919726938737">+91 97269 38737</a>
+      </div>
+      <div class="footer-contact-item">
+        <span>✉️</span>
+        <a href="mailto:rajtukadia1@gmail.com">rajtukadia1@gmail.com</a>
+      </div>
+      <div class="footer-contact-item">
+        <span>📍</span>
+        <span>Ahmedabad, Gujarat – 380051</span>
+      </div>
+      <div class="footer-certs">
+        <span class="fc-badge">GST: 24AKEPL2913R1ZW</span>
+        <span class="fc-badge">FSSAI: 22225107094923</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VNS Enterprise. All rights reserved. | Ahmedabad, Gujarat</p>
+    <p class="disclaimer">* Product results may vary. Consult a healthcare professional before starting any nutrition program.</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
